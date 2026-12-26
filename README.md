@@ -68,7 +68,11 @@ Only the files the library needs are copied into your project, and the zip is le
 
 Run the same command again. Every file is replaced, and your settings in `keypad_config.h` are kept: whatever is between `USER CODE BEGIN KEYPAD_CONFIGURATION` and `USER CODE END KEYPAD_CONFIGURATION`. Anything you changed outside those lines is saved to a `.bak` file first. osal is updated only when keypad needs a newer one, and your setting in `osal_config.h` is kept.
 
-By default you get the newest code on `main`. To hold a project on one version, add `--ref` with a commit from this repository's history to the same command.
+By default you get the newest code on `main`. To hold a project on one version, add `--ref` with a commit:
+
+```bash
+libnima nimaltd/keypad --ref cd726d5
+```
 
 ### Or copy the files in by hand
 
