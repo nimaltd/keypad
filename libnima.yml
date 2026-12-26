@@ -1,0 +1,56 @@
+# Read by libNIMA. See https://github.com/nimaltd/libNIMA
+#
+# The version is written here only. libNIMA makes src/keypad_version.h from it on
+# every install. The copy in the repository is for those who use the code without
+# libNIMA, and --lint says when the two differ.
+
+name: keypad
+version: 2.0.0
+version_header: src/keypad_version.h
+description: A matrix keypad on the STM32 HAL, read with a timeout, with several keys held, long press, repeat and a beep
+repository: https://github.com/nimaltd/keypad
+license: Apache-2.0
+
+# The projects it is installed into: STM32, made by CubeMX.
+platform: stm32
+
+# What this library is.
+# kind:     driver, middleware, rtos, protocol, filesystem, utility, bsp
+# category: sensor, storage, display, communication, wireless, rtos, timing,
+#           power, input, math, system
+kind: driver
+category: input
+
+# Capabilities this library gives other libraries. An RTOS would say [rtos].
+provides: []
+
+# What the project has to offer before this library works.
+requires:
+  libnima: 1.5.0       # the oldest libNIMA that reads this file
+  libraries:
+    - nimaltd/osal >= 1.1.0   # osal_pause() for the wait in keypad_read(), bare metal or RTOS
+  peripherals: []             # GPIO pins, and no timer or other peripheral
+
+stm32:
+  requires:
+    hal: true           # the GPIO functions and HAL_GetTick
+    cmsis: true         # SysTick, which is only read
+    rtos: optional      # none, or FreeRTOS or ThreadX, set in osal_config.h
+    hal_modules: []     # none of its own
+    c_standard: c11
+
+# Every file keeps the path it has here, so src/ lands in the user's project
+# just as it sits.
+
+headers:
+  - src/keypad.h
+  - src/keypad_config.h       # replaced on install, its USER CODE section kept
+sources:
+  - src/keypad.c
+
+# Copied as they are, alongside the code.
+extras:
+  - LICENSE.md
+  - NOTICE
+  - README.md
+  - CHANGELOG.md
